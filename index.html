@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="permissions-policy" content="geolocation=(), microphone=(), camera=()">
+    
+    <title>DR Harrington Agency — Elite AI Systems | Abhimanyu Dr Harrington</title>
+    <meta name="description" content="Elite AI Systems Agency by Abhimanyu Dr Harrington. Build intelligent AI systems that automate your business, increase revenue, and eliminate manual work. Free demo available.">
+    <meta name="keywords" content="AI Systems, Business Automation, AI Agency, Abhimanyu Dr Harrington, AI Solutions, Lead Generation, Voice AI, Chatbots">
+    <meta name="author" content="Abhimanyu Dr Harrington">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DR Harrington Agency — Elite AI Systems">
+    <meta property="og:description" content="Build intelligent AI systems that automate your business. Free demo with Abhimanyu Dr Harrington.">
+    <meta property="og:site_name" content="DR Harrington Agency">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DR Harrington Agency — Elite AI Systems">
+    <meta name="twitter:description" content="Build intelligent AI systems that automate your business. Free demo with Abhimanyu Dr Harrington.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        :root {
+            --black: #050505;
+            --off-black: #0a0a0a;
+            --surface: #111111;
+            --surface2: #161616;
+            --gold: #c9a84c;
+            --gold-light: #e8c97a;
+            --gold-dim: #7a6330;
+            --white: #f5f0e8;
+            --white-dim: #8a8478;
+            --red-accent: #8b1a1a;
+            --border: rgba(201,168,76,0.15);
+            --border-bright: rgba(201,168,76,0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Syne', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(201, 168, 76, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.15s ease;
+        }
+
+        .success-message {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, rgba(201, 168, 76, 0.9) 0%, rgba(232, 201, 122, 0.9) 100%);
+            color: var(--black);
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            z-index: 2001;
+            animation: slideDown 0.5s ease, slideUp 0.5s ease 2.5s forwards;
+            box-shadow: 0 10px 40px rgba(201, 168, 76, 0.3);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(201, 168, 76, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .booking-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .booking-modal.active {
+            display: flex;
+        }
+
+        .booking-modal-content {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 48px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .booking-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            background: none;
+            border: none;
+            color: var(--white-dim);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .booking-close:hover {
+            color: var(--gold);
+        }
+
+        .booking-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+            color: var(--white);
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(201, 168, 76, 0.05);
+            border: 1px solid var(--border);
+            color: var(--white);
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            margin-top: 16px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 60px;
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 0.95), transparent);
+            backdrop-filter: blur(2px);
+        }
+
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            color: var(--white-dim);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            color: var(--black);
+            background: var(--gold);
+            padding: 10px 22px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 140px 60px 80px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-bg-line {
+            position: absolute;
+            top: 0;
+            right: 120px;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent);
+            opacity: 0.3;
+        }
+
+        .hero-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--white-dim);
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 48px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .btn-primary {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--black);
+            background: var(--gold);
+            padding: 16px 32px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        .dm-button {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            background: transparent;
+            border: 1px solid var(--gold);
+            padding: 16px 32px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .dm-button:hover {
+            background: rgba(201, 168, 76, 0.1);
+            color: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        section {
+            padding: 80px 60px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .reveal {
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 48px;
+            margin-top: 72px;
+        }
+
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .grid-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .grid-item p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--white-dim);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 72px;
+        }
+
+        .team-card {
+            background: rgba(201, 168, 76, 0.04);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 32px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .team-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .team-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .team-desc {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--white-dim);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 72px;
+        }
+
+        .testimonial-card {
+            background: rgba(201, 168, 76, 0.04);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            padding: 32px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(201, 168, 76, 0.08);
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-stars {
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--white-dim);
+            font-style: italic;
+        }
+
+        .author-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--white);
+            text-transform: uppercase;
+        }
+
+        .author-role {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 72px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .faq-item {
+            background: var(--black);
+            transition: background 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(201, 168, 76, 0.03);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 24px 32px;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--gold);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            min-width: 24px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .faq-question:hover .faq-icon {
+            transform: scale(1.2);
+        }
+
+        .faq-answer {
+            padding: 0 32px 24px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--white-dim);
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .cta-section {
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .cta-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--white-dim);
+            max-width: 540px;
+            line-height: 1.7;
+            margin: 0 auto 48px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--off-black);
+            border-top: 1px solid var(--border);
+            padding: 32px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .footer-copy {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--white-dim);
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            color: var(--white-dim);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 24px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 24px 60px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 60px 24px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-question {
+                padding: 20px 24px;
+                font-size: 1rem;
+            }
+
+            .faq-answer {
+                padding: 0 24px 20px;
+                font-size: 0.95rem;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 24px;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor" class="cursor"></div>
+    <div id="cursorRing" class="cursor-ring"></div>
+    <div id="successMessage" class="success-message" style="display: none;"></div>
+
+    <!-- BOOKING FORM MODAL -->
+    <div id="bookingModal" class="booking-modal">
+        <div class="booking-modal-content">
+            <button class="booking-close" onclick="closeBookingForm()">✕</button>
+            <h2 class="booking-title">Book Your Free AI Demo</h2>
+            <form onsubmit="handleFormSubmit(event)" class="booking-form">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" name="name" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="+91 XXXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Business Type *</label>
+                    <select name="businessType" required>
+                        <option value="">Select your business type</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="E-commerce">E-commerce</option>
+                        <option value="Service Business">Service Business</option>
+                        <option value="Agency">Agency</option>
+                        <option value="SaaS">SaaS</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Current Problem *</label>
+                    <textarea name="currentProblem" required placeholder="Describe your biggest challenge..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Budget Range</label>
+                    <select name="budget">
+                        <option value="">Select budget range</option>
+                        <option value="Under 5k">Under $5,000</option>
+                        <option value="5k-10k">$5,000 - $10,000</option>
+                        <option value="10k-50k">$10,000 - $50,000</option>
+                        <option value="50k+">$50,000+</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary"><span>Send Demo Request</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">DR Harrington</div>
+        <ul class="nav-links">
+            <li><a href="#problems" class="nav-link">Problems</a></li>
+            <li><a href="#process" class="nav-link">Process</a></li>
+            <li><a href="#team" class="nav-link">Team</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button onclick="handleEmailClick()" class="nav-cta">Free Demo</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-line"></div>
+        <div class="hero-eyebrow">Elite AI Systems Agency</div>
+        <h1 class="hero-title">We Build <em>Intelligence</em><br>That Works.</h1>
+        <p class="hero-subtitle">Most agencies sell tools. We build systems. Intelligent, automated systems that run your business while you focus on growth.</p>
+        <div class="hero-cta">
+            <button onclick="handleEmailClick()" class="btn-primary"><span>Free Demo</span></button>
+            <button onclick="handleWhatsAppClick()" class="dm-button"><span>💬</span> WhatsApp</button>
+            <button onclick="openBookingForm()" class="dm-button"><span>📅</span> Book Now</button>
+        </div>
+    </section>
+
+    <!-- PROBLEMS SECTION -->
+    <section id="problems">
+        <div class="section-label">The Challenge</div>
+        <h2 class="section-title">Most Agencies Sell <em>Tools</em></h2>
+        <div class="grid-2">
+            <div class="grid-item">
+                <h3>Manual Work Kills Growth</h3>
+                <p>Your team spends 80% of their time on repetitive tasks. Responding to inquiries. Scheduling calls. Following up. That's not scaling—that's drowning.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Missed Opportunities Cost Money</h3>
+                <p>Every lead that doesn't get an instant response is a lost deal. Every call that goes unanswered is revenue walking out the door.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Generic Solutions Don't Work</h3>
+                <p>Off-the-shelf tools are built for everyone, which means they work for no one. Your business is unique. Your system should be too.</p>
+            </div>
+            <div class="grid-item">
+                <h3>You're Dependent on People</h3>
+                <p>When your team isn't working, neither is your business. You need systems that work 24/7, whether your team is sleeping or on vacation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTRAST SECTION -->
+    <section>
+        <div class="section-label">The Difference</div>
+        <h2 class="section-title">We Build <em>Systems</em></h2>
+        <div class="grid-2">
+            <div class="grid-item">
+                <h3>Automation That Actually Works</h3>
+                <p>AI agents that handle your entire customer journey. From the first inquiry to the closed deal. No manual intervention. No delays. Just results.</p>
+            </div>
+            <div class="grid-item">
+                <h3>24/7 Revenue Generation</h3>
+                <p>Your system never sleeps. Leads are qualified instantly. Calls are answered immediately. Deals move forward while you sleep.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Built for Your Business</h3>
+                <p>We don't implement templates. We build custom AI systems designed specifically for how you operate, what you sell, and who you serve.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Complete Independence</h3>
+                <p>You own the system. You control it. You understand it. No black boxes. No vendor lock-in. Just pure, intelligent automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="process">
+        <div class="section-label">How We Work</div>
+        <h2 class="section-title">Our <em>Process</em></h2>
+        <div class="grid-2">
+            <div class="grid-item">
+                <h3>1. Free Demo & Discovery</h3>
+                <p>We start with a conversation. You tell us about your business, your challenges, and your goals. We listen. We ask questions. We understand.</p>
+            </div>
+            <div class="grid-item">
+                <h3>2. Custom System Design</h3>
+                <p>We design an AI system built specifically for you. We map your workflows. We identify automation opportunities. We show you exactly what we'll build.</p>
+            </div>
+            <div class="grid-item">
+                <h3>3. Build & Integration</h3>
+                <p>We build your system. We integrate it with your existing tools. We test everything. We make sure it works perfectly before you ever see it.</p>
+            </div>
+            <div class="grid-item">
+                <h3>4. Launch & Support</h3>
+                <p>We launch your system. We train your team. We monitor everything. We optimize based on real data. We're here to make sure it succeeds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section>
+        <div class="section-label">Why Choose Us</div>
+        <h2 class="section-title">Simplicity & <em>Control</em></h2>
+        <div class="grid-2">
+            <div class="grid-item">
+                <h3>You Stay in Control</h3>
+                <p>You understand how your system works. You can modify it. You can adjust it. You're never dependent on us to make changes.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Transparent Pricing</h3>
+                <p>No hidden fees. No surprise costs. You know exactly what you're paying for and what you're getting. Simple, honest pricing.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Proven Results</h3>
+                <p>Our clients see results fast. More leads. Faster response times. Higher conversion rates. Real businesses. Real results.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Dedicated Support</h3>
+                <p>You're not a ticket number. You're a partner. We're invested in your success. We're here when you need us.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHOICE SECTION -->
+    <section>
+        <div class="section-label">The Decision</div>
+        <h2 class="section-title">Manual or <em>Automated?</em></h2>
+        <div class="grid-2">
+            <div class="grid-item">
+                <h3>Keep Doing It Manually</h3>
+                <p>Spend your time on repetitive tasks. Miss opportunities. Grow slowly. Stay dependent on your team. This is the easy choice. It's also the expensive one.</p>
+            </div>
+            <div class="grid-item">
+                <h3>Build an Intelligent System</h3>
+                <p>Automate everything. Capture every lead. Close more deals. Scale without hiring. This is the hard choice. But it's the one that changes everything.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section>
+        <div class="section-label">Social Proof</div>
+        <h2 class="section-title">What Our <em>Clients Say</em></h2>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white-dim); max-width: 540px; line-height: 1.7; margin-top: 20px;">Real results from real businesses. See how we've transformed their operations and revenue.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"DR Harrington's AI system reduced our response time from hours to seconds. We're closing 40% more deals now. Absolutely game-changing."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Rajesh Kumar</div>
+                    <div class="author-role">Real Estate Developer</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"We went from managing 50 leads manually to handling 500+ automatically. The AI voice agent handles everything. Best investment we made."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Priya Sharma</div>
+                    <div class="author-role">E-commerce Founder</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The system pays for itself in the first month. No more missed calls, no more manual follow-ups. Our team can finally focus on strategy."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Arjun Patel</div>
+                    <div class="author-role">Service Business Owner</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Abhimanyu and his team understood our business immediately. The AI system they built is elegant, simple, and incredibly effective."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Neha Gupta</div>
+                    <div class="author-role">Agency Owner</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"We saved 20 hours per week on administrative tasks. The ROI is insane. Highly recommend to any business serious about scaling."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Vikram Singh</div>
+                    <div class="author-role">SaaS Founder</div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The level of customization and attention to detail is unmatched. They didn't just build a system—they built a competitive advantage."</p>
+                <div style="margin-top: 8px;">
+                    <div class="author-name">Deepak Verma</div>
+                    <div class="author-role">Consultant</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section>
+        <div class="section-label">Questions?</div>
+        <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+        <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white-dim); max-width: 540px; line-height: 1.7; margin-top: 20px;">Everything you need to know about our AI systems and how we work.</p>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(0)">
+                    <span class="faq-icon">+</span>
+                    <span>How long does it take to build my AI system?</span>
+                </button>
+                <div class="faq-answer" id="faq-0" style="display: none;">
+                    Most systems are built and deployed within 2-4 weeks. We start with a free demo to understand your needs, then build a custom solution. The timeline depends on complexity, but we prioritize speed without sacrificing quality.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(1)">
+                    <span class="faq-icon">+</span>
+                    <span>Do I need technical knowledge to use the AI system?</span>
+                </button>
+                <div class="faq-answer" id="faq-1" style="display: none;">
+                    No. Our systems are designed for non-technical users. Everything is built to be simple and intuitive. We handle all the backend complexity—you just focus on your business.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(2)">
+                    <span class="faq-icon">+</span>
+                    <span>What if I want to modify the system later?</span>
+                </button>
+                <div class="faq-answer" id="faq-2" style="display: none;">
+                    You have full control. Want to add features, change workflows, or scale up? We're here to help. You're never locked in—you own the system.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(3)">
+                    <span class="faq-icon">+</span>
+                    <span>How much does it cost?</span>
+                </button>
+                <div class="faq-answer" id="faq-3" style="display: none;">
+                    Pricing depends on your specific needs and complexity. We offer custom quotes based on your business. Book a free demo and we'll give you an exact price for your situation.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(4)">
+                    <span class="faq-icon">+</span>
+                    <span>Will the AI system work with my existing tools?</span>
+                </button>
+                <div class="faq-answer" id="faq-4" style="display: none;">
+                    Yes. We integrate with most popular platforms—CRM, email, calendar, payment systems, etc. If your tool has an API, we can connect it.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(5)">
+                    <span class="faq-icon">+</span>
+                    <span>What happens if something breaks?</span>
+                </button>
+                <div class="faq-answer" id="faq-5" style="display: none;">
+                    We provide ongoing support and maintenance. Your system is monitored 24/7. If any issues arise, we fix them immediately. You get peace of mind.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(6)">
+                    <span class="faq-icon">+</span>
+                    <span>Can you handle my specific industry?</span>
+                </button>
+                <div class="faq-answer" id="faq-6" style="display: none;">
+                    We've worked with real estate, e-commerce, agencies, SaaS, consulting, and more. Every industry has unique needs—that's why we build custom solutions, not templates.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(7)">
+                    <span class="faq-icon">+</span>
+                    <span>How do I get started?</span>
+                </button>
+                <div class="faq-answer" id="faq-7" style="display: none;">
+                    Book a free demo call. We'll discuss your business, challenges, and goals. Then we'll show you exactly what we'd build. No commitment, no pressure—just a conversation.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section id="contact">
+        <div class="section-label" style="justify-content: center;">Ready to Transform Your Business?</div>
+        <h2 class="section-title" style="text-align: center;">Let's Build<br>Your <em>AI Empire</em></h2>
+        <p class="cta-sub">Start with a free demo. See exactly what we'd build for you. No pressure, no jargon — just results.</p>
+        <div class="cta-buttons">
+            <button onclick="handleEmailClick()" class="btn-primary"><span>Email for Free Demo</span></button>
+            <button onclick="handleWhatsAppClick()" class="dm-button"><span>💬</span> WhatsApp</button>
+            <button onclick="openBookingForm()" class="dm-button"><span>📅</span> Book Now</button>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="team">
+        <div class="section-label">Our Team</div>
+        <h2 class="section-title">Meet the <em>Specialists</em></h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-icon">🧠</div>
+                <div class="team-name">Abhimanyu Dr Harrington</div>
+                <div class="team-role">Founder</div>
+                <p class="team-desc">Specialist in advanced AI systems using Claude and Manus to automate entire businesses without human dependency. Expert in high-converting chat communication, AI voice systems, and building voice call agents that handle customer interactions seamlessly.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon">📈</div>
+                <div class="team-name">Yash Suri</div>
+                <div class="team-role">Marketing & Sales Specialist</div>
+                <p class="team-desc">Expert in marketing and sales systems designed to attract, convert, and scale. Specializes in leveraging Gemini to optimize campaigns, improve targeting, and drive consistent business growth.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon">🎬</div>
+                <div class="team-name">Rishabh</div>
+                <div class="team-role">Creative AI Specialist</div>
+                <p class="team-desc">Specialist in high-end video editing using advanced AI tools. Expert in image generation and creating visually stunning, elegant, and fascinating content that captures attention and elevates brand perception.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon">🧩</div>
+                <div class="team-name">Harsh</div>
+                <div class="team-role">AI Productivity & Knowledge Systems Specialist</div>
+                <p class="team-desc">Specialist in tools like Buddy Pro, Granola, Notion AI, and Perplexity. Expert in transforming knowledge into structured AI-powered systems and converting content into engaging AI-generated podcasts.</p>
+            </div>
+            <div class="team-card">
+                <div class="team-icon">⚙️</div>
+                <div class="team-name">Karlo Giljusic</div>
+                <div class="team-role">AI Automation Specialist – Europe</div>
+                <p class="team-desc">Based in Dubrovnik, Croatia. Specialist in AI automation systems, lead conversion, and building intelligent agents that can respond to emails within seconds — increasing speed and conversion efficiency.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">DR Harrington Agency</div>
+        <div class="footer-copy">© 2025 · All Rights Reserved</div>
+        <div class="footer-links">
+            <a href="#problems">Problems</a>
+            <a href="#process">Process</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </footer>
+
+    <script>
+        // Cursor tracking
+        const cursor = document.getElementById('cursor');
+        const ring = document.getElementById('cursorRing');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            cursor.style.left = (mx - 4) + 'px';
+            cursor.style.top = (my - 4) + 'px';
+        });
+
+        function animRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = (rx - 18) + 'px';
+            ring.style.top = (ry - 18) + 'px';
+            requestAnimationFrame(animRing);
+        }
+        animRing();
+
+        // Booking form
+        function openBookingForm() {
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBookingForm() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+            
+            const emailBody = `
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone}
+Business Type: ${data.businessType}
+Problem: ${data.currentProblem}
+Budget: ${data.budget}
+            `.trim();
+            
+            const mailtoLink = `mailto:abhimanyudeharrington@gmail.com?subject=Free AI Demo Request&body=${encodeURIComponent(emailBody)}`;
+            window.location.href = mailtoLink;
+            
+            closeBookingForm();
+            showSuccessMessage('Demo request sent! Check your email.');
+            form.reset();
+        }
+
+        // Email handlers
+        function handleEmailClick() {
+            const emailBody = `Hi Abhimanyu,
+
+I'm interested in learning more about your AI systems and would like to schedule a free demo.
+
+Please let me know your availability.
+
+Thanks!`;
+            
+            const mailtoLink = `mailto:abhimanyudeharrington@gmail.com?subject=Free AI Demo Request&body=${encodeURIComponent(emailBody)}`;
+            window.location.href = mailtoLink;
+        }
+
+        // WhatsApp handler
+        function handleWhatsAppClick() {
+            const message = "Hi Abhimanyu, I'm interested in learning more about your AI systems. Can we schedule a free demo?";
+            const whatsappLink = `https://wa.me/919467012639?text=${encodeURIComponent(message)}`;
+            window.open(whatsappLink, '_blank');
+        }
+
+        // Success message
+        function showSuccessMessage(text) {
+            const msg = document.getElementById('successMessage');
+            msg.textContent = text;
+            msg.style.display = 'block';
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        // FAQ toggle
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faq-${index}`);
+            const icon = event.target.closest('.faq-question').querySelector('.faq-icon');
+            
+            if (answer.style.display === 'none') {
+                answer.style.display = 'block';
+                icon.textContent = '−';
+            } else {
+                answer.style.display = 'none';
+                icon.textContent = '+';
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', (e) => {
+            if (e.target.id === 'bookingModal') {
+                closeBookingForm();
+            }
+        });
+    </script>
+</body>
+</html>
